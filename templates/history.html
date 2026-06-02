@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - Mental Health Digital Twin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="[cdn.jsdelivr.net](https://cdn.jsdelivr.net/npm/chart.js)"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-brand">🧠 MindTwin</a>
+        <ul class="nav-links">
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/history">History</a></li>
+            <li><a href="/ml_analysis">ML Analysis</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container history-container">
+        <div class="card fade-in" style="text-align: center; margin-bottom: 2rem;">
+            <h1>📈 Your Mental Health Journey</h1>
+            <p style="color: var(--text-secondary);">Track your digital twin's progress over time</p>
+        </div>
+
+        {% if history %}
+        <div class="chart-container fade-in">
+            <h3>Progress Over Time</h3>
+            <canvas id="historyChart"></canvas>
+        </div>
+
+        <div class="card fade-in" style="margin-top: 2rem;">
+            <h3>Assessment History</h3>
+            <div style="margin-top: 1.5rem;">
+                {% for entry in history|reverse %}
+                <div class="history-item">
+                    <div>
+                        <div class="date">{{ entry.timestamp[:10] if entry.timestamp else 'N/A' }}</div>
+                    </div>
+                    <div>
+                        <span style="color: var(--text-secondary);">Depression:</span>
+                        <span class="score">{{ entry.depression }}%</span>
+                    </div>
+                    <div>
+                        <span style="color: var(--text-secondary);">Anxiety:</span>
+                        <span class="score">{{ entry.anxiety }}%</span>
+                    </div>
+                    <div>
+                        <span style="color: var(--text-secondary);">Panic:</span>
+                        <span class="score">{{ entry.panic }}%</span>
+                    </div>
+                    <div>
+                        <span class="risk-badge {{ entry.risk_level|lower }}" style="font-size: 0.75rem; padding: 0.25rem 0.5rem;">
+                            {{ entry.risk_level }}
+                        </span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% else %}
+        <div class="card fade-in" style="text-align: center;">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">📊</div>
+            <h3>No Assessment History Yet</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Take your first assessment to start tracking your mental health journey.</p>
+            <a href="/depression" class="btn btn-primary">Start Assessment →</a>
+        </div>
+        {% endif %}
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="/dashboard" class="btn btn-secondary">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    {% if history %}
+    <script>
+        const historyData = {{ history|tojson }};
+        
+        const labels = historyData.map((entry, index) => `Test ${index + 1}`);
+        const depressionData = historyData.map(entry => entry.depression);
+        const anxietyData = historyData.map(entry => entry.anxiety);
+        const panicData = historyData.map(entry => entry.panic);
+        
+        const ctx = document.getElementById('historyChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Depression',
+                        data: depressionData,
+                        borderColor: 'rgba(102, 126, 234, 1)',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Anxiety',
+                        data: anxietyData,
+                        borderColor: 'rgba(240, 147, 251, 1)',
+                        backgroundColor: 'rgba(240, 147, 251, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Panic',
+                        data: panicData,
+                        borderColor: 'rgba(79, 172, 254, 1)',
+                        backgroundColor: 'rgba(79, 172, 254, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top'
+                    }
+                }
+            }
+        });
+    </script>
+    {% endif %}
+</body>
+</html>

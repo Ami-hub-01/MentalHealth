@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Analysis - Mental Health Digital Twin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="[cdn.jsdelivr.net](https://cdn.jsdelivr.net/npm/chart.js)"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-brand">🧠 MindTwin</a>
+        <ul class="nav-links">
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/history">History</a></li>
+            <li><a href="/ml_analysis">ML Analysis</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container ml-container">
+        <div class="card fade-in" style="text-align: center; margin-bottom: 2rem;">
+            <h1>🔬 Machine Learning Analysis</h1>
+            <p style="color: var(--text-secondary);">Compare the performance of different ML models used in your assessment</p>
+        </div>
+
+        <div class="chart-container fade-in">
+            <h3>Model Accuracy Comparison</h3>
+            <canvas id="mlChart" height="100"></canvas>
+        </div>
+
+        <div class="card fade-in" style="margin-top: 2rem;">
+            <h3>Model Details</h3>
+            <div style="margin-top: 1.5rem;">
+                {% for model, accuracy in results.items() %}
+                <div class="model-card">
+                    <div>
+                        <div class="model-name">{{ model }}</div>
+                        <div style="color: var(--text-secondary); font-size: 0.875rem;">
+                            {% if model == 'Random Forest' %}
+                            Ensemble learning method using multiple decision trees
+                            {% elif model == 'Logistic Regression' %}
+                            Statistical model for binary classification
+                            {% elif model == 'Decision Tree' %}
+                            Tree-based model for classification decisions
+                            {% elif model == 'Naive Bayes' %}
+                            Probabilistic classifier based on Bayes' theorem
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="model-accuracy">{{ accuracy }}%</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card fade-in" style="margin-top: 2rem;">
+            <h3>🧠 How ML Powers Your Digital Twin</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                <div class="advice-item">
+                    <h4>📊 Data Collection</h4>
+                    <p>Your questionnaire responses are collected and processed</p>
+                </div>
+                <div class="advice-item">
+                    <h4>⚡ Spark Processing</h4>
+                    <p>Apache Spark handles large-scale data processing</p>
+                </div>
+                <div class="advice-item">
+                    <h4>🤖 ML Prediction</h4>
+                    <p>Multiple models analyze patterns in your responses</p>
+                </div>
+                <div class="advice-item">
+                    <h4>👤 Digital Twin</h4>
+                    <p>Your mental health profile is created and tracked</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="/dashboard" class="btn btn-secondary">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    <script>
+        const results = {{ results|tojson }};
+        const labels = Object.keys(results);
+        const data = Object.values(results);
+        
+        const ctx = document.getElementById('mlChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Accuracy (%)',
+                    data: data,
+                    backgroundColor: [
+                        'rgba(102, 126, 234, 0.8)',
+                        'rgba(240, 147, 251, 0.8)',
+                        'rgba(79, 172, 254, 0.8)',
+                        'rgba(67, 233, 123, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(102, 126, 234, 1)',
+                        'rgba(240, 147, 251, 1)',
+                        'rgba(79, 172, 254, 1)',
+                        'rgba(67, 233, 123, 1)'
+                    ],
+                    borderWidth: 2,
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

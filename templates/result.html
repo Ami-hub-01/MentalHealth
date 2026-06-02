@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Result</title>
+
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<h1>🧠 Your Mental Health Twin</h1>
+
+<!-- ================= RISK ================= -->
+<div class="risk-card">
+
+<h2>Risk Level</h2>
+
+<h1>{{ result.risk }}</h1>
+
+<p>Average Score: {{ result.average }}%</p>
+
+</div>
+
+
+<!-- ================= GRAPH ================= -->
+<div class="graph-card">
+
+<h2>📊 Mental Health Analysis</h2>
+
+<div class="graph-wrapper">
+<canvas id="chart"></canvas>
+</div>
+
+<div class="score-details">
+<p>🔴 Depression: <b>{{ result.depression }}%</b></p>
+<p>🔵 Anxiety: <b>{{ result.anxiety }}%</b></p>
+<p>🟢 Panic: <b>{{ result.panic }}%</b></p>
+</div>
+
+</div>
+
+
+<!-- ================= DIGITAL TWIN ================= -->
+<div class="twin-card">
+
+<h2>🧬 Digital Twin Insight</h2>
+
+<p>
+
+{% if result.depression > 70 %}
+You may be experiencing strong depressive symptoms like low motivation and emotional fatigue.
+
+{% elif result.anxiety > 70 %}
+Your responses indicate high anxiety levels and possible mental overload.
+
+{% elif result.panic > 70 %}
+Your body shows signs of panic response and heightened stress reactivity.
+
+{% elif result.average < 30 %}
+Your mental health appears stable and balanced.
+
+{% else %}
+You may be experiencing moderate emotional stress. Monitoring and small lifestyle changes can help.
+
+{% endif %}
+
+</p>
+
+</div>
+
+
+<!-- ================= DETAILED ANALYSIS ================= -->
+<div class="analysis-card">
+
+<h2>🧠 Detailed Analysis</h2>
+
+<ul>
+
+<li>
+<strong>Depression:</strong>
+{% if result.depression > 70 %}
+High emotional distress detected.
+{% elif result.depression > 40 %}
+Moderate symptoms — improve lifestyle and rest.
+{% else %}
+No significant depressive symptoms.
+{% endif %}
+</li>
+
+<li>
+<strong>Anxiety:</strong>
+{% if result.anxiety > 70 %}
+High anxiety levels — possible overthinking.
+{% elif result.anxiety > 40 %}
+Moderate anxiety — try relaxation techniques.
+{% else %}
+Stable anxiety levels.
+{% endif %}
+</li>
+
+<li>
+<strong>Panic:</strong>
+{% if result.panic > 70 %}
+Frequent panic indicators.
+{% elif result.panic > 40 %}
+Occasional panic symptoms.
+{% else %}
+No major panic signs.
+{% endif %}
+</li>
+
+</ul>
+
+</div>
+
+
+<!-- ================= ADVICE ================= -->
+<div class="advice-card">
+
+<h2>💡 Suggestions</h2>
+
+<p>{{ result.advice }}</p>
+
+</div>
+
+
+<!-- ================= CHATBOT ================= -->
+<div class="chat-card">
+
+<h2>💬 AI Therapist</h2>
+
+<div id="chatbox"></div>
+
+<div class="chat-input">
+<input id="msg" placeholder="Talk about how you feel...">
+<button onclick="send()">Send</button>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ================= SCRIPT ================= -->
+<script>
+
+// 📈 LINE GRAPH
+new Chart(document.getElementById("chart"),{
+type:"line",
+data:{
+labels:["Depression","Anxiety","Panic"],
+datasets:[{
+label:"Mental Health Score (%)",
+data:[
+{{ result.depression }},
+{{ result.anxiety }},
+{{ result.panic }}
+],
+fill:true,
+tension:0.4,
+pointRadius:6,
+borderWidth:3
+}]
+},
+options:{
+responsive:true,
+plugins:{
+legend:{display:true}
+},
+scales:{
+y:{
+beginAtZero:true,
+max:100
+}
+}
+}
+})
+
+
+// 💬 CHAT FUNCTION
+async function send(){
+
+let msg=document.getElementById("msg").value
+if(msg==="") return
+
+let res=await fetch("/chatbot",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({message:msg})
+})
+
+let r=await res.json()
+
+let chat=document.getElementById("chatbox")
+
+chat.innerHTML+=`<div class="user">🧑 ${msg}</div>`
+chat.innerHTML+=`<div class="bot">🤖 ${r.reply}</div>`
+
+document.getElementById("msg").value=""
+chat.scrollTop=chat.scrollHeight
+
+}
+
+
+// ⌨️ ENTER SEND
+document.getElementById("msg").addEventListener("keypress", function(e){
+if(e.key === "Enter"){
+send();
+}
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+[
+  {
+    "depression": 86.7,
+    "anxiety": 86.7,
+    "panic": 66.7,
+    "average": 80.0,
+    "risk": "High",
+    "advice": "Please consult a mental health professional.",
+    "timestamp": "2026-04-07T19:12:54.743048"
+  },
+  {
+    "depression": 80.0,
+    "anxiety": 86.7,
+    "panic": 66.7,
+    "average": 77.8,
+    "risk": "High",
+    "advice": "Please consult a mental health professional.",
+    "timestamp": "2026-04-07T20:33:51.628611"
+  },
+  {
+    "depression": 100.0,
+    "anxiety": 100.0,
+    "panic": 100.0,
+    "average": 100.0,
+    "risk": "High",
+    "advice": "Please consult a mental health professional.",
+    "timestamp": "2026-04-07T20:44:45.870325"
+  },
+  {
+    "depression": 93.3,
+    "anxiety": 80.0,
+    "panic": 100.0,
+    "average": 91.1,
+    "risk": "High",
+    "advice": "Consider consulting a mental health professional.",
+    "twin": "You show signs of emotional exhaustion and low motivation."
+  }
+]

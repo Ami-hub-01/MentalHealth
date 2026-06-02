@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anxiety Assessment - Mental Health Digital Twin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-brand">🧠 MindTwin</a>
+        <ul class="nav-links">
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="progress-container fade-in">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span style="font-weight: 600;">Step 2 of 3: Anxiety</span>
+                <span style="color: var(--text-secondary);">66%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 66%;"></div>
+            </div>
+            <div class="progress-text">
+                <span style="color: var(--success);">✓ Depression</span>
+                <span style="color: var(--primary); font-weight: 600;">Anxiety</span>
+                <span>Panic</span>
+            </div>
+        </div>
+
+        <div class="questionnaire">
+            <div class="card fade-in" style="text-align: center; margin-bottom: 2rem;">
+                <h2>😰 Anxiety Assessment</h2>
+                <p style="color: var(--text-secondary);">Over the last 2 weeks, how often have you been bothered by these problems?</p>
+            </div>
+
+            <form id="anxietyForm">
+                <div class="question-card fade-in">
+                    <div class="question-text">
+                        <span class="question-number">1</span>
+                        Feeling nervous, anxious, or on edge
+                    </div>
+                    <div class="options-grid">
+                        <button type="button" class="option-btn" data-question="0" data-value="0">
+                            <strong>0</strong>
+                            <span class="label">Not at all</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="0" data-value="1">
+                            <strong>1</strong>
+                            <span class="label">Several days</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="0" data-value="2">
+                            <strong>2</strong>
+                            <span class="label">More than half</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="0" data-value="3">
+                            <strong>3</strong>
+                            <span class="label">Nearly every day</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="question-card fade-in" style="animation-delay: 0.1s;">
+                    <div class="question-text">
+                        <span class="question-number">2</span>
+                        Not being able to stop or control worrying
+                    </div>
+                    <div class="options-grid">
+                        <button type="button" class="option-btn" data-question="1" data-value="0">
+                            <strong>0</strong>
+                            <span class="label">Not at all</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="1" data-value="1">
+                            <strong>1</strong>
+                            <span class="label">Several days</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="1" data-value="2">
+                            <strong>2</strong>
+                            <span class="label">More than half</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="1" data-value="3">
+                            <strong>3</strong>
+                            <span class="label">Nearly every day</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="question-card fade-in" style="animation-delay: 0.2s;">
+                    <div class="question-text">
+                        <span class="question-number">3</span>
+                        Worrying too much about different things
+                    </div>
+                    <div class="options-grid">
+                        <button type="button" class="option-btn" data-question="2" data-value="0">
+                            <strong>0</strong>
+                            <span class="label">Not at all</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="2" data-value="1">
+                            <strong>1</strong>
+                            <span class="label">Several days</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="2" data-value="2">
+                            <strong>2</strong>
+                            <span class="label">More than half</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="2" data-value="3">
+                            <strong>3</strong>
+                            <span class="label">Nearly every day</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="question-card fade-in" style="animation-delay: 0.3s;">
+                    <div class="question-text">
+                        <span class="question-number">4</span>
+                        Trouble relaxing
+                    </div>
+                    <div class="options-grid">
+                        <button type="button" class="option-btn" data-question="3" data-value="0">
+                            <strong>0</strong>
+                            <span class="label">Not at all</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="3" data-value="1">
+                            <strong>1</strong>
+                            <span class="label">Several days</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="3" data-value="2">
+                            <strong>2</strong>
+                            <span class="label">More than half</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="3" data-value="3">
+                            <strong>3</strong>
+                            <span class="label">Nearly every day</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="question-card fade-in" style="animation-delay: 0.4s;">
+                    <div class="question-text">
+                        <span class="question-number">5</span>
+                        Being so restless that it's hard to sit still
+                    </div>
+                    <div class="options-grid">
+                        <button type="button" class="option-btn" data-question="4" data-value="0">
+                            <strong>0</strong>
+                            <span class="label">Not at all</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="4" data-value="1">
+                            <strong>1</strong>
+                            <span class="label">Several days</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="4" data-value="2">
+                            <strong>2</strong>
+                            <span class="label">More than half</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="4" data-value="3">
+                            <strong>3</strong>
+                            <span class="label">Nearly every day</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; margin-top: 2rem; gap: 1rem;">
+                    <a href="/depression" class="btn btn-secondary">← Back</a>
+                    <button type="button" id="nextBtn" class="btn btn-primary btn-lg">
+                        Continue to Panic →
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const answers = [null, null, null, null, null];
+        
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const question = parseInt(this.dataset.question);
+                const value = parseInt(this.dataset.value);
+                
+                document.querySelectorAll(`[data-question="${question}"]`).forEach(b => {
+                    b.classList.remove('selected');
+                });
+                
+                this.classList.add('selected');
+                answers[question] = value;
+            });
+        });
+        
+        document.getElementById('nextBtn').addEventListener('click', function() {
+            if (answers.includes(null)) {
+                alert('Please answer all questions before continuing.');
+                return;
+            }
+            
+            localStorage.setItem('anxiety', JSON.stringify(answers));
+            window.location.href = '/panic';
+        });
+    </script>
+</body>
+</html>

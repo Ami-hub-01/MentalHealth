@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Mental Health Digital Twin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-brand">🧠 MindTwin</a>
+        <ul class="nav-links">
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/history">History</a></li>
+            <li><a href="/ml_analysis">ML Analysis</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="card fade-in" style="text-align: center; margin-bottom: 2rem;">
+            <h1>Welcome, {{ username }}! 👋</h1>
+            <p style="color: var(--text-secondary); font-size: 1.125rem;">
+                Your personal mental health dashboard
+            </p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card fade-in">
+                <div class="icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">📝</div>
+                <h3>Start Assessment</h3>
+                <p>Take the mental health questionnaire to assess your current state</p>
+                <a href="/depression" class="btn btn-primary">Begin Test →</a>
+            </div>
+
+            <div class="dashboard-card fade-in" style="animation-delay: 0.1s;">
+                <div class="icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">📊</div>
+                <h3>ML Analysis</h3>
+                <p>View machine learning model performance and accuracy metrics</p>
+                <a href="/ml_analysis" class="btn btn-secondary">View Analysis →</a>
+            </div>
+
+            <div class="dashboard-card fade-in" style="animation-delay: 0.2s;">
+                <div class="icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white;">📈</div>
+                <h3>View History</h3>
+                <p>Track your mental health progress over time with detailed graphs</p>
+                <a href="/history" class="btn btn-secondary">View History →</a>
+            </div>
+        </div>
+
+        <div class="card fade-in" style="margin-top: 2rem;">
+            <h3>💡 Quick Tips for Mental Wellness</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+                <div class="advice-item">
+                    <h4>🛏️ Sleep Well</h4>
+                    <p>Aim for 7-9 hours of quality sleep each night</p>
+                </div>
+                <div class="advice-item">
+                    <h4>🏃 Stay Active</h4>
+                    <p>Regular exercise releases endorphins and reduces stress</p>
+                </div>
+                <div class="advice-item">
+                    <h4>🧘 Practice Mindfulness</h4>
+                    <p>Even 5 minutes of meditation can make a difference</p>
+                </div>
+                <div class="advice-item">
+                    <h4>👥 Stay Connected</h4>
+                    <p>Maintain social connections with friends and family</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

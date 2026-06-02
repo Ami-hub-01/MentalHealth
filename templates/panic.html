@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panic Assessment - Mental Health Digital Twin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-brand">🧠 MindTwin</a>
+        <ul class="nav-links">
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="progress-container fade-in">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span style="font-weight: 600;">Step 3 of 3: Panic</span>
+                <span style="color: var(--text-secondary);">100%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 100%;"></div>
+            </div>
+            <div class="progress-text">
+                <span style="color: var(--success);">✓ Depression</span>
+                <span style="color: var(--success);">✓ Anxiety</span>
+                <span style="color: var(--primary); font-weight: 600;">Panic</span>
+            </div>
+        </div>
+
+        <div class="questionnaire">
+            <div class="card fade-in" style="text-align: center; margin-bottom: 2rem;">
+                <h2>😱 Panic Assessment</h2>
+                <p style="color: var(--text-secondary);">Over the last 2 weeks, how often have you experienced these symptoms?</p>
+            </div>
+
+            <form id="panicForm">
+                <div class="question-card fade-in">
+                    <div class="question-text">
+                        <span class="question-number">1</span>
+                        Sudden feelings of panic or fear
+                    </div>
+                    <div class="options-grid">
+                        <button type="button" class="option-btn" data-question="0" data-value="0">
+                            <strong>0</strong>
+                            <span class="label">Not at all</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="0" data-value="1">
+                            <strong>1</strong>
+                            <span class="label">Several days</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="0" data-value="2">
+                            <strong>2</strong>
+                            <span class="label">More than half</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="0" data-value="3">
+                            <strong>3</strong>
+                            <span class="label">Nearly every day</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="question-card fade-in" style="animation-delay: 0.1s;">
+                    <div class="question-text">
+                        <span class="question-number">2</span>
+                        Racing heart or pounding heartbeat
+                    </div>
+                    <div class="options-grid">
+                        <button type="button" class="option-btn" data-question="1" data-value="0">
+                            <strong>0</strong>
+                            <span class="label">Not at all</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="1" data-value="1">
+                            <strong>1</strong>
+                            <span class="label">Several days</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="1" data-value="2">
+                            <strong>2</strong>
+                            <span class="label">More than half</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="1" data-value="3">
+                            <strong>3</strong>
+                            <span class="label">Nearly every day</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="question-card fade-in" style="animation-delay: 0.2s;">
+                    <div class="question-text">
+                        <span class="question-number">3</span>
+                        Shortness of breath or feeling smothered
+                    </div>
+                    <div class="options-grid">
+                        <button type="button" class="option-btn" data-question="2" data-value="0">
+                            <strong>0</strong>
+                            <span class="label">Not at all</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="2" data-value="1">
+                            <strong>1</strong>
+                            <span class="label">Several days</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="2" data-value="2">
+                            <strong>2</strong>
+                            <span class="label">More than half</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="2" data-value="3">
+                            <strong>3</strong>
+                            <span class="label">Nearly every day</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="question-card fade-in" style="animation-delay: 0.3s;">
+                    <div class="question-text">
+                        <span class="question-number">4</span>
+                        Feeling dizzy or lightheaded
+                    </div>
+                    <div class="options-grid">
+                        <button type="button" class="option-btn" data-question="3" data-value="0">
+                            <strong>0</strong>
+                            <span class="label">Not at all</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="3" data-value="1">
+                            <strong>1</strong>
+                            <span class="label">Several days</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="3" data-value="2">
+                            <strong>2</strong>
+                            <span class="label">More than half</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="3" data-value="3">
+                            <strong>3</strong>
+                            <span class="label">Nearly every day</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="question-card fade-in" style="animation-delay: 0.4s;">
+                    <div class="question-text">
+                        <span class="question-number">5</span>
+                        Fear of losing control or "going crazy"
+                    </div>
+                    <div class="options-grid">
+                        <button type="button" class="option-btn" data-question="4" data-value="0">
+                            <strong>0</strong>
+                            <span class="label">Not at all</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="4" data-value="1">
+                            <strong>1</strong>
+                            <span class="label">Several days</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="4" data-value="2">
+                            <strong>2</strong>
+                            <span class="label">More than half</span>
+                        </button>
+                        <button type="button" class="option-btn" data-question="4" data-value="3">
+                            <strong>3</strong>
+                            <span class="label">Nearly every day</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; margin-top: 2rem; gap: 1rem;">
+                    <a href="/anxiety" class="btn btn-secondary">← Back</a>
+                    <button type="button" id="analyzeBtn" class="btn btn-success btn-lg pulse">
+                        🔬 Analyze Results
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const answers = [null, null, null, null, null];
+        
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const question = parseInt(this.dataset.question);
+                const value = parseInt(this.dataset.value);
+                
+                document.querySelectorAll(`[data-question="${question}"]`).forEach(b => {
+                    b.classList.remove('selected');
+                });
+                
+                this.classList.add('selected');
+                answers[question] = value;
+            });
+        });
+        
+        document.getElementById('analyzeBtn').addEventListener('click', async function() {
+            if (answers.includes(null)) {
+                alert('Please answer all questions before analyzing.');
+                return;
+            }
+            
+            const depression = JSON.parse(localStorage.getItem('depression') || '[]');
+            const anxiety = JSON.parse(localStorage.getItem('anxiety') || '[]');
+            
+            if (depression.length !== 5 || anxiety.length !== 5) {
+                alert('Please complete all assessments first.');
+                window.location.href = '/depression';
+                return;
+            }
+            
+            this.innerHTML = '⏳ Analyzing...';
+            this.disabled = true;
+            
+            try {
+                const response = await fetch('/analyze', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        depression: depression,
+                        anxiety: anxiety,
+                        panic: answers
+                    })
+                });
+                
+                const result = await response.json();
+                
+                // Clear localStorage
+                localStorage.removeItem('depression');
+                localStorage.removeItem('anxiety');
+                
+                // Redirect to results
+                window.location.href = '/result';
+            } catch (error) {
+                console.error('Error:', error);
+                alert('An error occurred. Please try again.');
+                this.innerHTML = '🔬 Analyze Results';
+                this.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
